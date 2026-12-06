@@ -1,0 +1,40 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/tiles",
+      "destination": "/tiles.html"
+    },
+    {
+      "source": "/view3d",
+      "destination": "/view3d.html"
+    },
+    {
+      "source": "/history",
+      "destination": "/history.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile.html"
+    },
+    {
+      "source": "/progress",
+      "destination": "/progress.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-skip-toolbar",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}
