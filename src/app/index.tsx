@@ -954,7 +954,7 @@ export default function GraniteScreen() {
               <Text style={[styles.inputLabel, activeThemeStyles.textSecondary]}>Client Name</Text>
               <TextInput
                 style={[styles.textInput, activeThemeStyles.inputBackground]}
-                placeholder="e.g. Ramesh Sharma"
+                placeholder="e.g. Skyline Tower"
                 placeholderTextColor="#718096"
                 value={clientInput}
                 onChangeText={setClientInput}

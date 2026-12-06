@@ -490,23 +490,23 @@ export default function View3DScreen() {
     event.target.value = '';
   };
 
-  const getResolvedUri = (assetSource: any) => {
+  const getResolvedUri = (assetSource: any): string => {
     if (!assetSource) return '';
 
     let source = assetSource;
-    if (assetSource.default) {
-      source = assetSource.default;
+    if (source && typeof source === 'object' && 'default' in source) {
+      source = source.default;
     }
 
     let uri = '';
     if (typeof source === 'string') {
       uri = source;
-    } else {
-      const resolved = Image.resolveAssetSource(source);
-      if (resolved && resolved.uri) {
+    } else if (source && typeof source === 'object' && typeof source.uri === 'string') {
+      uri = source.uri;
+    } else if (typeof (Image as any).resolveAssetSource === 'function') {
+      const resolved = (Image as any).resolveAssetSource(source);
+      if (resolved && typeof resolved.uri === 'string') {
         uri = resolved.uri;
-      } else if (source.uri) {
-        uri = source.uri;
       }
     }
 

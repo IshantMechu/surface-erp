@@ -24,9 +24,9 @@ export default function TabLayout() {
             backgroundColor: isDark ? '#0B0F19' : '#FFFFFF',
             borderTopColor: isDark ? '#1E293B' : '#E2E8F0',
             ...(Platform.OS === 'web' ? {
-              height: isIOSWeb ? 84 : 64,
-              paddingBottom: isIOSWeb ? 22 : 10,
-              paddingTop: 10,
+              height: isIOSWeb ? 84 : 68,
+              paddingBottom: isIOSWeb ? 22 : 8,
+              paddingTop: 6,
             } : {}),
           },
           tabBarActiveTintColor: '#D32F2F',
