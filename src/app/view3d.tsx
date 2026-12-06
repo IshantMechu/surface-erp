@@ -23,8 +23,11 @@ const panoLoft = require('../../assets/images/pano_1_loft.jpg');
 const renderStudio = require('../../assets/images/render_2_studio.jpg');
 const panoStudio = require('../../assets/images/pano_2_studio.jpg');
 
-const renderBath = require('../../assets/images/render_3_bath.jpg');
-const panoBath = require('../../assets/images/pano_3_bath.jpg');
+const renderLiving = require('../../assets/images/render_3_living.jpg');
+const panoLiving = require('../../assets/images/pano_3_living.jpg');
+
+const renderBath = require('../../assets/images/render_4_bath.jpg');
+const panoBath = require('../../assets/images/pano_4_bath.jpg');
 
 interface ShowroomScene {
   id: string;
@@ -50,9 +53,18 @@ const SHOWROOM_SCENES: ShowroomScene[] = [
     name: 'Executive Parquet Lounge',
     category: 'Marble & Wood',
     description:
-      'Contemporary lounge and studio space combining dark herringbone/parquet flooring, fluted wood paneling, and marble wall panels.',
+      'Contemporary lounge and studio space combining dark parquet flooring, fluted wood paneling, and marble wall panels.',
     previewImage: renderStudio,
     panoramaImage: panoStudio,
+  },
+  {
+    id: 'herringbone_marble_living',
+    name: 'Herringbone Marble Living',
+    category: 'Marble & Parquet',
+    description:
+      'Luxury media living room with herringbone wood flooring, dark veined marble feature walls, and stone console.',
+    previewImage: renderLiving,
+    panoramaImage: panoLiving,
   },
   {
     id: 'grey_marble_bathroom',
@@ -166,7 +178,7 @@ function Web360Viewer({ imageUrl, autoRotate, resetSignal }: Web360ViewerProps) 
         scene.add(mesh);
 
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
         renderer.setSize(width, height);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -203,8 +215,12 @@ function Web360Viewer({ imageUrl, autoRotate, resetSignal }: Web360ViewerProps) 
               return;
             }
             loadedTexture = texture;
-            texture.minFilter = THREE.LinearFilter;
+            texture.generateMipmaps = true;
+            texture.minFilter = THREE.LinearMipmapLinearFilter;
             texture.magFilter = THREE.LinearFilter;
+            if (renderer?.capabilities) {
+              texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            }
             texture.colorSpace = THREE.SRGBColorSpace;
             texture.wrapS = THREE.RepeatWrapping;
             texture.wrapT = THREE.ClampToEdgeWrapping;

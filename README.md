@@ -22,10 +22,11 @@ Granite & Tiles measurement calculator, permanent cloud history tracker, admin a
    - Until configured, the app runs seamlessly with local `AsyncStorage` and seeded demo data.
 
 3. **Panoramic Images (`assets/images/`)**
-   - Configured with 3 360° equirectangular scenes:
+   - Configured with 4 high-resolution 4K 360° equirectangular scenes:
      - `pano_1_loft.jpg` (`render_1_loft.jpg`) — Wood & Brick Loft
      - `pano_2_studio.jpg` (`render_2_studio.jpg`) — Executive Parquet Lounge
-     - `pano_3_bath.jpg` (`render_3_bath.jpg`) — Grey Marble Bathroom
+     - `pano_3_living.jpg` (`render_3_living.jpg`) — Herringbone Marble Living
+     - `pano_4_bath.jpg` (`render_4_bath.jpg`) — Grey Marble Bathroom
 
 4. **Build for Web / Vercel**
    ```bash
