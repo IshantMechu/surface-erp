@@ -17,21 +17,19 @@ import { Ionicons } from '@expo/vector-icons';
 import * as THREE from 'three';
 import { APP_VERSION } from '../constants/version';
 
-// Placeholder 360° equirectangular panoramas & preview renders.
-// Swap these files in assets/images/ with your own 2:1 panoramic images when ready.
-const renderMarble = require('../../assets/images/render_1_marble.jpg');
-const panoMarble = require('../../assets/images/pano_1_marble.jpg');
+const renderLoft = require('../../assets/images/render_1_loft.jpg');
+const panoLoft = require('../../assets/images/pano_1_loft.jpg');
 
-const renderGranite = require('../../assets/images/render_2_granite.jpg');
-const panoGranite = require('../../assets/images/pano_2_granite.jpg');
+const renderStudio = require('../../assets/images/render_2_studio.jpg');
+const panoStudio = require('../../assets/images/pano_2_studio.jpg');
 
-const renderOnyx = require('../../assets/images/render_3_onyx.jpg');
-const panoOnyx = require('../../assets/images/pano_3_onyx.jpg');
+const renderBath = require('../../assets/images/render_3_bath.jpg');
+const panoBath = require('../../assets/images/pano_3_bath.jpg');
 
 interface ShowroomScene {
   id: string;
   name: string;
-  category: 'Marble' | 'Granite' | 'Onyx';
+  category: string;
   description: string;
   previewImage: any;
   panoramaImage: any;
@@ -39,31 +37,31 @@ interface ShowroomScene {
 
 const SHOWROOM_SCENES: ShowroomScene[] = [
   {
-    id: 'statuario_marble',
-    name: 'Statuario Marble Living',
-    category: 'Marble',
+    id: 'wood_brick_loft',
+    name: 'Wood & Brick Loft',
+    category: 'Wood Floor',
     description:
-      'Placeholder 360° showroom #1. Replace assets/images/pano_1_marble.jpg with your panoramic photo to preview your real space.',
-    previewImage: renderMarble,
-    panoramaImage: panoMarble,
+      'Double-height loft interior featuring warm timber flooring, rustic brick feature wall, and dark granite staircase accents.',
+    previewImage: renderLoft,
+    panoramaImage: panoLoft,
   },
   {
-    id: 'imperial_granite',
-    name: 'Imperial Granite Suite',
-    category: 'Granite',
+    id: 'executive_parquet_lounge',
+    name: 'Executive Parquet Lounge',
+    category: 'Marble & Wood',
     description:
-      'Placeholder 360° showroom #2. Replace assets/images/pano_2_granite.jpg with your panoramic photo for instant 360° viewing.',
-    previewImage: renderGranite,
-    panoramaImage: panoGranite,
+      'Contemporary lounge and studio space combining dark herringbone/parquet flooring, fluted wood paneling, and marble wall panels.',
+    previewImage: renderStudio,
+    panoramaImage: panoStudio,
   },
   {
-    id: 'warm_onyx',
-    name: 'Warm Onyx Lounge',
-    category: 'Onyx',
+    id: 'grey_marble_bathroom',
+    name: 'Grey Marble Bathroom',
+    category: 'Wall & Floor Tiles',
     description:
-      'Placeholder 360° showroom #3. Replace assets/images/pano_3_onyx.jpg with your panoramic photo to explore with finger swipe.',
-    previewImage: renderOnyx,
-    panoramaImage: panoOnyx,
+      'Full 360° modern bathroom showcasing large-format grey veined marble wall tiles with dark epoxy grout joints.',
+    previewImage: renderBath,
+    panoramaImage: panoBath,
   },
 ];
 

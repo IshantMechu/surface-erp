@@ -21,11 +21,11 @@ Granite & Tiles measurement calculator, permanent cloud history tracker, admin a
    - Open `src/lib/firebase.ts` and replace `firebaseConfig` with your Web app's Firebase config.
    - Until configured, the app runs seamlessly with local `AsyncStorage` and seeded demo data.
 
-3. **Swap Panoramic Images (Optional)**
-   - Replace these 3 placeholder 2:1 equirectangular images in `assets/images/` with your own panoramic photos:
-     - `pano_1_marble.jpg` (and `render_1_marble.jpg`)
-     - `pano_2_granite.jpg` (and `render_2_granite.jpg`)
-     - `pano_3_onyx.jpg` (and `render_3_onyx.jpg`)
+3. **Panoramic Images (`assets/images/`)**
+   - Configured with 3 360° equirectangular scenes:
+     - `pano_1_loft.jpg` (`render_1_loft.jpg`) — Wood & Brick Loft
+     - `pano_2_studio.jpg` (`render_2_studio.jpg`) — Executive Parquet Lounge
+     - `pano_3_bath.jpg` (`render_3_bath.jpg`) — Grey Marble Bathroom
 
 4. **Build for Web / Vercel**
    ```bash
